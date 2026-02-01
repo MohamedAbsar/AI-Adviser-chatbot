@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iron Lady AI Advisor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .chat-box {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+        }
+        #messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        input {
+            width: 75%;
+            padding: 8px;
+        }
+        button {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-box">
+    <h2>Iron Lady AI Advisor</h2>
+
+    <div id="messages"></div>
+
+    <input type="text" id="userInput" placeholder="Ask about programs..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+    function sendMessage() {
+        let input = document.getElementById("userInput");
+        let message = input.value;
+
+        if (message === "") return;
+
+        let messagesDiv = document.getElementById("messages");
+        messagesDiv.innerHTML += "<b>You:</b> " + message + "<br>";
+
+        fetch("http://localhost:8081/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain"
+            },
+            body: message
+        })
+        .then(response => response.text())
+        .then(data => {
+            messagesDiv.innerHTML += "<b>AI:</b> " + data + "<br><br>";
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        });
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
